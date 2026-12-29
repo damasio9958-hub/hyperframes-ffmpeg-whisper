@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0a0e1a;
+        --ink: #ffffff;
+        --gold: #ffd166;
+        --cyan: #48f0ff;
+        --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+        display: block;
+      }
+      .chapter-card {
+        position: absolute;
+        left: 192px;
+        bottom: 132px;
+        max-width: 1100px;
+        padding: 18px 28px;
+        border-left: 5px solid var(--gold);
+        background: rgba(10, 14, 26, 0.62);
+        backdrop-filter: blur(8px);
+        color: var(--ink);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .chapter-tag {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+      .chapter-title {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .chapter-sub {
+        font-size: 30px;
+        font-weight: 400;
+        color: #dbe7f5;
+        margin-top: 6px;
+      }
+      #end-card {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(circle at center, rgba(16, 24, 48, 0.45), rgba(6, 9, 18, 0.85));
+        opacity: 0;
+        pointer-events: none;
+      }
+      #end-title {
+        font-size: 78px;
+        font-weight: 900;
+        color: var(--gold);
+        letter-spacing: -0.02em;
+        text-shadow: 0 6px 32px rgba(255, 209, 102, 0.45);
+      }
+      #end-sub {
+        font-size: 32px;
+        color: #e6f2ff;
+        margin-top: 14px;
+        letter-spacing: 0.04em;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="80"
+      data-width="1920"
+      data-height="1080"
+    >
+      <canvas id="stage" class="clip" data-start="0" data-duration="80" data-track-index="0" data-layout-allow-overflow></canvas>
+
+      <div id="ch1" class="clip chapter-card" data-start="0.4" data-duration="5.2" data-track-index="1">
+        <div class="chapter-tag">0:00 – 0:15</div>
+        <div class="chapter-title">A Cerimônia do Poder</div>
+        <div class="chapter-sub">Um brilho discreto desperta nas mãos de Carlos</div>
+      </div>
+
+      <div id="ch2" class="clip chapter-card" data-start="15.4" data-duration="5.2" data-track-index="1">
+        <div class="chapter-tag">0:15 – 0:35</div>
+        <div class="chapter-title">A Ridicularização</div>
+        <div class="chapter-sub">Foco inabalável diante das risadas na arena</div>
+      </div>
+
+      <div id="ch3" class="clip chapter-card" data-start="35.4" data-duration="5.2" data-track-index="1">
+        <div class="chapter-tag">0:35 – 0:55</div>
+        <div class="chapter-title">A Ameaça e a Virada</div>
+        <div class="chapter-sub">O enxame de partículas contém a sombra invasora</div>
+      </div>
+
+      <div id="ch4" class="clip chapter-card" data-start="55.4" data-duration="5.6" data-track-index="1">
+        <div class="chapter-tag">0:55 – 1:20</div>
+        <div class="chapter-title">A Revelação do Poder Supremo</div>
+        <div class="chapter-sub">O portador do poder mais forte do reino</div>
+      </div>
+
+      <div id="end-card" class="clip" data-start="73.5" data-duration="6.5" data-track-index="2">
+        <div id="end-title">O Poder Mais Forte do Reino</div>
+        <div id="end-sub">Carlos • Reino Mágico</div>
+      </div>
+    </div>
+
+    <script type="module" src="./scene.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      function addChapter(selector, start, end) {
+        tl.fromTo(
+          selector,
+          { opacity: 0, x: -36 },
+          { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", immediateRender: false },
+          start
+        );
+        tl.to(
+          selector,
+          { opacity: 0, x: 24, duration: 0.5, ease: "power2.in" },
+          end - 0.55
+        );
+      }
+
+      addChapter("#ch1", 0.5, 5.5);
+      addChapter("#ch2", 15.5, 20.5);
+      addChapter("#ch3", 35.5, 40.5);
+      addChapter("#ch4", 55.5, 60.9);
+
+      tl.fromTo(
+        "#end-card",
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 1.0, ease: "power2.out", immediateRender: false },
+        73.8
+      );
+      tl.to("#end-card", { opacity: 1, duration: 0.2 }, 79.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
