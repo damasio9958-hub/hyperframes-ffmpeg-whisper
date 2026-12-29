@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+renders/
+output/
+*.mp4
+*.wav
+*.mp3
+.DS_Store

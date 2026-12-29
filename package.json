@@ -1,0 +1,18 @@
+{
+  "name": "hyperframes-ffmpeg-whisper",
+  "version": "1.0.0",
+  "description": "Ambiente integrado com Hyperframes, FFmpeg e OpenAI Whisper para criação, edição e transcrição de vídeos.",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "init-video": "npx hyperframes init",
+    "preview": "npx hyperframes preview",
+    "render": "npx hyperframes render",
+    "skills": "npx hyperframes skills update"
+  },
+  "dependencies": {
+    "hyperframes": "^0.10.81"
+  }
+}
